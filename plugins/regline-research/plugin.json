@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "regline-research",
-  "version": "0.1.0",
-  "description": "Research automotive regulations with recorded source provenance and explicit version and legal-status uncertainty.",
+  "version": "0.1.1",
+  "description": "Research regulatory sources with version, page and legal-status provenance; current indexed scope is automotive regulations.",
   "author": {
     "name": "Regline"
   },
@@ -13,8 +13,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Regline Research",
-        "shortDescription": "Research automotive regulation sources and versions",
-        "longDescription": "Research automotive regulations with recorded source provenance and explicit version and legal-status uncertainty.",
+        "shortDescription": "Research regulatory sources and versions",
+        "longDescription": "Research regulatory sources with version, page and legal-status provenance; current indexed scope is automotive regulations.",
         "developerName": "Regline",
         "category": "Productivity",
         "capabilities": [
