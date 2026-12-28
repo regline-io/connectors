@@ -1,0 +1,56 @@
+"""Validate distribution source without installing connectors or reaching a network."""
+import json
+import pathlib
+import struct
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "plugins/regline-research"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+class DistributionTests(unittest.TestCase):
+    def test_identity_and_marketplaces(self):
+        manifests = [load(PLUGIN / p) for p in (
+            "plugin.json", ".claude-plugin/plugin.json", ".cursor-plugin/plugin.json")]
+        for manifest in manifests:
+            self.assertEqual(manifest["name"], "regline-research")
+            self.assertEqual(manifest["version"], manifests[0]["version"])
+            self.assertEqual(manifest["license"], "MIT")
+            self.assertEqual(manifest["repository"], "https://github.com/regline-io/connectors")
+        for path in (".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json",
+                     ".agents/plugins/marketplace.json"):
+            item, = load(ROOT / path)["plugins"]
+            self.assertEqual(item["name"], "regline-research")
+            source = item["source"]
+            if isinstance(source, dict):
+                source = source["path"]
+            self.assertEqual((ROOT / source).resolve(), PLUGIN)
+
+    def test_skill_and_logo(self):
+        skill, = PLUGIN.glob("skills/*/SKILL.md")
+        self.assertEqual(skill.parent.name, "regulation-research")
+        self.assertTrue(skill.read_text().startswith("---\nname: regulation-research\ndescription:"))
+        icon = (PLUGIN / "assets/icon.png").read_bytes()
+        self.assertEqual(icon[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", icon[16:24]), (512, 512))
+        self.assertLess(len(icon), 2 * 1024 * 1024)
+        self.assertTrue((ROOT / "LICENSE").read_text().startswith("MIT License"))
+
+    def test_inactive_mcp_templates(self):
+        templates = sorted((ROOT / "release-templates").glob("*.template"))
+        self.assertEqual(len(templates), 3)
+        for path in templates:
+            entry = load(path)["mcpServers"]["regline"]
+            self.assertEqual(entry["url"], "REQUIRES_VERIFIED_PUBLIC_MCP_ENDPOINT")
+            # No static credentials, headers, local executable, or runtime config.
+            self.assertLessEqual(set(entry), {"url", "type", "extensions"})
+        for path in ("mcp.json", ".mcp.json", "hooks", "scripts"):
+            self.assertFalse((PLUGIN / path).exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

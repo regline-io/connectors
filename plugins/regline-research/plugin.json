@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "regline-research",
+  "version": "0.1.0",
+  "description": "Research automotive regulations with recorded source provenance and explicit version and legal-status uncertainty.",
+  "author": {
+    "name": "Regline"
+  },
+  "homepage": "https://regline.io",
+  "license": "MIT",
+  "repository": "https://github.com/regline-io/connectors",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Regline Research",
+        "shortDescription": "Research automotive regulation sources and versions",
+        "longDescription": "Research automotive regulations with recorded source provenance and explicit version and legal-status uncertainty.",
+        "developerName": "Regline",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://regline.io",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}
