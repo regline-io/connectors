@@ -1,0 +1,12 @@
+{
+  "name": "regline-research",
+  "version": "0.1.0",
+  "description": "Research automotive regulations with recorded source provenance and explicit version and legal-status uncertainty.",
+  "author": {
+    "name": "Regline"
+  },
+  "homepage": "https://regline.io",
+  "license": "MIT",
+  "repository": "https://github.com/regline-io/connectors",
+  "logo": "./assets/icon.png"
+}

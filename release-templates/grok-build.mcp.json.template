@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "regline": {
+      "url": "REQUIRES_VERIFIED_PUBLIC_MCP_ENDPOINT"
+    }
+  }
+}
