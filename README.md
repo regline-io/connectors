@@ -9,21 +9,23 @@ marketplace catalogs are platform-specific, not forks of the workflow.
 
 This public repository is the distribution source. The candidate is **not connected or directory-approved**.
 Package currently ships a skill only. It does not point to a pretend URL.
-Once the exact public MCP endpoint is deployed and independently qualified,
-copy the relevant inert template into the platform package's documented MCP
-configuration location after replacing the sentinel with the verified HTTPS URL.
-The anonymous corpus does not require a login. Do not add private personal
-features, OAuth tokens, secrets, fixed headers, hooks or local executables.
+Keep the release templates inactive. Replacing the placeholder URL alone
+would leave the OpenAI example configured for anonymous access. Public
+regulations do not imply anonymous access to a remote service. Before
+distribution, verify the deployed endpoint, authentication flow, consent
+and revocation on each host. Update and test the host configuration as a
+separate release change. Never commit tokens, secrets, fixed headers,
+hooks or local executables.
 
 ## Distribution paths
 
-- ChatGPT and Codex: portable root `plugin.json` and eventual `mcp.json` with
-  anonymous authentication; repository marketplace catalog
+- ChatGPT and Codex: portable root `plugin.json` and repository
+  marketplace catalog
   `.agents/plugins/marketplace.json`. Public directory review is a separate
   submission and not automatic from a public repository.
 - Claude Code: `.claude-plugin/plugin.json` and repository marketplace catalog
-  `.claude-plugin/marketplace.json`. Claude custom remote connector supports
-  no sign-in when deployed; directory listing requires separate review.
+  `.claude-plugin/marketplace.json`. Directory listing requires
+  separate review.
 - Grok Build: Terminal UI can read Claude Code marketplace format; Agents
   Window supports `.cursor-plugin/marketplace.json` and per-plugin manifest.
   Public Marketplace submission requires a public Git repository and review.
