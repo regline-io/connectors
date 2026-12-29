@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "regline-research",
   "version": "0.1.1",
-  "description": "Research regulatory sources with version, page and legal-status provenance; current indexed scope is automotive regulations.",
+  "description": "Research automotive regulatory documents with source links, version history and page-level provenance.",
   "author": {
     "name": "Regline"
   },
@@ -13,8 +13,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Regline Research",
-        "shortDescription": "Research regulatory sources and versions",
-        "longDescription": "Research regulatory sources with version, page and legal-status provenance; current indexed scope is automotive regulations.",
+        "shortDescription": "Automotive regulation research",
+        "longDescription": "Regline Research helps automotive engineers, regulatory researchers and compliance teams find automotive regulatory publications and trace requirements back to their sources. Search publication metadata and, where available, indexed document text; inspect regulation versions and observed legal status; retrieve supported pages and follow the original source links. Preserve document identity, version, page and source evidence when citing results. Coverage varies by document and publication version. Missing matches, unavailable pages and unconfirmed legal status are reported rather than inferred. The connector is read-only and requires the configured Regline account connection. Use the original official publication to verify any consequential interpretation; this research tool does not provide legal advice.",
         "developerName": "Regline",
         "category": "Productivity",
         "capabilities": [
@@ -22,7 +22,10 @@
         ],
         "websiteURL": "https://regline.io",
         "logo": "./assets/icon.png",
-        "composerIcon": "./assets/icon.png"
+        "composerIcon": "./assets/icon.png",
+        "supportURL": "https://regline.io/privacy/",
+        "privacyPolicyURL": "https://regline.io/privacy/",
+        "termsOfServiceURL": "https://regline.io/terms/"
       }
     }
   }
