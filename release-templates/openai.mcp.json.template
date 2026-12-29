@@ -7,7 +7,14 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "none"
+            "type": "oauth",
+            "authorizationUrl": "REQUIRES_VERIFIED_HTTPS_AUTHORIZATION_ENDPOINT",
+            "tokenUrl": "REQUIRES_VERIFIED_HTTPS_TOKEN_ENDPOINT",
+            "client": {
+              "mode": "provided",
+              "clientId": "REQUIRES_REVIEWED_REGISTERED_CLIENT_ID",
+              "tokenEndpointAuthMethod": "none"
+            }
           }
         }
       }
