@@ -111,6 +111,10 @@ qualification.
 
 ## Before release
 
+See the [marketplace submission materials](docs/marketplace-submission.md) for
+current listing copy, existing brand assets, and platform-specific acceptance
+requirements. No listing is submitted by this source change.
+
 Verify exact live endpoint/transport and supported tools, legal and support
 links, truthful description, approved logo and brand, rate limits, privacy,
 source citation, missing/version-mismatch behavior, and platform-native

@@ -40,6 +40,18 @@ class DistributionTests(unittest.TestCase):
         self.assertLess(len(icon), 2 * 1024 * 1024)
         self.assertTrue((ROOT / "LICENSE").read_text().startswith("MIT License"))
 
+    def test_public_listing_metadata(self):
+        interface = load(PLUGIN / "plugin.json")["extensions"]["com.openai"]["interface"]
+        self.assertEqual(interface["displayName"], "Regline Research")
+        self.assertTrue(0 < len(interface["shortDescription"]) <= 30)
+        self.assertTrue(0 < len(interface["longDescription"]) <= 4000)
+        self.assertEqual(interface["websiteURL"], "https://regline.io")
+        self.assertEqual(interface["supportURL"], "https://regline.io/privacy/")
+        self.assertEqual(interface["privacyPolicyURL"], "https://regline.io/privacy/")
+        self.assertEqual(interface["termsOfServiceURL"], "https://regline.io/terms/")
+        self.assertEqual(interface["logo"], "./assets/icon.png")
+        self.assertEqual(interface["composerIcon"], "./assets/icon.png")
+
     def test_openai_template_requires_registered_oauth(self):
         entry = load(ROOT / "release-templates/openai.mcp.json.template")["mcpServers"]["regline"]
         self.assertEqual(entry["extensions"]["com.openai"]["auth"], {

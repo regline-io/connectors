@@ -1,7 +1,7 @@
 {
   "name": "regline-research",
   "version": "0.1.1",
-  "description": "Research regulatory sources with version, page and legal-status provenance; current indexed scope is automotive regulations.",
+  "description": "Research automotive regulatory documents with source links, version history and page-level provenance.",
   "author": {
     "name": "Regline"
   },
