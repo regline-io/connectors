@@ -40,6 +40,19 @@ class DistributionTests(unittest.TestCase):
         self.assertLess(len(icon), 2 * 1024 * 1024)
         self.assertTrue((ROOT / "LICENSE").read_text().startswith("MIT License"))
 
+    def test_openai_template_requires_registered_oauth(self):
+        entry = load(ROOT / "release-templates/openai.mcp.json.template")["mcpServers"]["regline"]
+        self.assertEqual(entry["extensions"]["com.openai"]["auth"], {
+            "type": "oauth",
+            "authorizationUrl": "REQUIRES_VERIFIED_HTTPS_AUTHORIZATION_ENDPOINT",
+            "tokenUrl": "REQUIRES_VERIFIED_HTTPS_TOKEN_ENDPOINT",
+            "client": {
+                "mode": "provided",
+                "clientId": "REQUIRES_REVIEWED_REGISTERED_CLIENT_ID",
+                "tokenEndpointAuthMethod": "none",
+            },
+        })
+
     def test_inactive_mcp_templates(self):
         templates = sorted((ROOT / "release-templates").glob("*.template"))
         self.assertEqual(len(templates), 3)
