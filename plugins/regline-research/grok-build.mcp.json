@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "regline": {
+      "url": "https://mcp.regline.io/mcp",
+      "auth": {
+        "CLIENT_ID": "regline-grok-build-web",
+        "scopes": [
+          "corpus:read"
+        ]
+      }
+    }
+  }
+}
