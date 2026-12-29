@@ -1,4 +1,4 @@
-# Regline Research
+# Regline
 
 Reusable public-regulation research workflow. This candidate package contains
 one common instruction skill and compatibility manifests. Only the Grok Build

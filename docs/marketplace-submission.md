@@ -7,7 +7,11 @@ submitting. A submitted listing is not a published listing.
 
 ## Brand and public listing
 
-- Title: **Regline Research**.
+- Title: **Regline**.
+- Keep the internal plugin identifier `regline-research` unchanged. Grok Build
+  uses the documented identifier and description; the manifest has no separate
+  documented display-name field. Do not claim a host-rendered title change
+  without verifying it in the host.
 - Short subtitle: **Automotive regulation research** (30 characters).
 - Summary: Research automotive regulatory documents with source links, version
   history and page-level provenance.

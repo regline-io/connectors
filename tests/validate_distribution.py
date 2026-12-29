@@ -42,7 +42,12 @@ class DistributionTests(unittest.TestCase):
 
     def test_public_listing_metadata(self):
         interface = load(PLUGIN / "plugin.json")["extensions"]["com.openai"]["interface"]
-        self.assertEqual(interface["displayName"], "Regline Research")
+        self.assertEqual(interface["displayName"], "Regline")
+        item, = load(ROOT / ".agents/plugins/marketplace.json")["plugins"]
+        self.assertEqual(item["interface"]["displayName"], "Regline")
+        grok_item, = load(ROOT / ".cursor-plugin/marketplace.json")["plugins"]
+        self.assertTrue(grok_item["description"].startswith("Regline: "))
+        self.assertTrue(load(PLUGIN / ".cursor-plugin/plugin.json")["description"].startswith("Regline: "))
         self.assertTrue(0 < len(interface["shortDescription"]) <= 30)
         self.assertTrue(0 < len(interface["longDescription"]) <= 4000)
         self.assertEqual(interface["websiteURL"], "https://regline.io")
