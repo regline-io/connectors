@@ -7,8 +7,13 @@ and deployment private. One skill is canonical under
 Claude Code and Grok Build manifests refer to the same folder. The repo-level
 marketplace catalogs are platform-specific, not forks of the workflow.
 
-This public repository is the distribution source. The candidate is **not connected or directory-approved**.
-Package currently ships a skill only. It does not point to a pretend URL.
+This public repository is the distribution source. The portable and Claude Code
+manifests ship the common skill without a bundled MCP configuration. The Grok
+Build manifest additionally contains one hosted Web/Agents MCP review candidate
+using the actual public Regline endpoint and reviewed static public client.
+The Grok Marketplace listing is not approved or published; owner-led hosted
+functional and package-install verification remains pending. See the
+[Grok Build review status](docs/grok-build-release-review.md).
 Keep the release templates inactive. The OpenAI example deliberately includes
 unresolved endpoint and OAuth registration placeholders; filling only the MCP URL
 is not sufficient. Public
@@ -29,6 +34,7 @@ hooks or local executables.
   separate review.
 - Grok Build: Terminal UI can read Claude Code marketplace format; Agents
   Window supports `.cursor-plugin/marketplace.json` and per-plugin manifest.
+  The provider-specific manifest references `grok-build.mcp.json` explicitly.
   Public Marketplace submission requires a public Git repository and review.
   This is **Grok Build**, not proof of consumer Grok connector directory.
   Grok API remote MCP is separately usable through its documented remote tools.
@@ -82,7 +88,7 @@ These are integration prerequisites, not a claim of a live endpoint.
 | --- | --- | --- |
 | Claude web custom connector | Choose your own OAuth client and enter the reviewed client ID only. | [Claude custom connector guide][claude-custom] specifies `https://claude.ai/api/mcp/auth_callback`. |
 | ChatGPT / Codex hosted connection | Use the registered client mode in the inactive OpenAI template. | Copy the exact portal callback. [OpenAI authentication][openai-auth] describes a stable HTTPS callback when issuer-identification requirements are met; otherwise use the specific callback shown in the portal. |
-| Grok Build web / hosted Agents | Static public OAuth client with the separate inert Grok Build template. | [Grok Build MCP guide][grok-mcp] specifies `https://www.cursor.com/agents/mcp/oauth/callback` for these surfaces. |
+| Grok Build web / hosted Agents | Static public OAuth client with the provider-specific review configuration. | [Grok Build MCP guide][grok-mcp] specifies `https://www.cursor.com/agents/mcp/oauth/callback` for these surfaces. |
 
 The Claude Code marketplace skill remains valid independently of its
 URL-only inactive MCP example. That example does not establish Claude Code
@@ -119,7 +125,11 @@ Verify exact live endpoint/transport and supported tools, legal and support
 links, truthful description, approved logo and brand, rate limits, privacy,
 source citation, missing/version-mismatch behavior, and platform-native
 installation/test. This repository is MIT-licensed for its distribution content only; no private API code or corpus is included. Regline brand marks are not licensed for unrelated use.
-Do not upload or submit these templates as executable MCP config.
+Do not upload or submit these templates as executable MCP config. The Grok
+Build provider-specific candidate is separate from these inert templates;
+its owner-directed external review can proceed with the outstanding functional
+gate disclosed, but is not acceptance or an instruction to install/use it as
+a qualified release.
 
 Official format sources checked 2026-12-28:
 - https://developers.openai.com/plugins/build/plugins

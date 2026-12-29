@@ -75,6 +75,24 @@ class DistributionTests(unittest.TestCase):
             },
         })
 
+    def test_grok_review_config_is_provider_specific(self):
+        cursor = load(PLUGIN / ".cursor-plugin/plugin.json")
+        self.assertEqual(cursor["mcpServers"], "./grok-build.mcp.json")
+        self.assertNotIn("mcpServers", load(PLUGIN / "plugin.json"))
+        self.assertNotIn("mcpServers", load(PLUGIN / ".claude-plugin/plugin.json"))
+        self.assertEqual(load(PLUGIN / "grok-build.mcp.json"), {
+            "mcpServers": {"regline": {
+                "url": "https://mcp.regline.io/mcp",
+                "auth": {
+                    "CLIENT_ID": "regline-grok-build-web",
+                    "scopes": ["corpus:read"],
+                },
+            }},
+        })
+        self.assertNotIn("mcp", load(PLUGIN / "plugin.json"))
+        self.assertFalse((PLUGIN / "mcp.json").exists())
+        self.assertFalse((PLUGIN / ".mcp.json").exists())
+
     def test_inactive_mcp_templates(self):
         templates = sorted((ROOT / "release-templates").glob("*.template"))
         self.assertEqual(len(templates), 3)
