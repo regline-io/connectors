@@ -12,9 +12,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Regline Research",
+        "displayName": "Regline",
         "shortDescription": "Automotive regulation research",
-        "longDescription": "Regline Research helps automotive engineers, regulatory researchers and compliance teams find automotive regulatory publications and trace requirements back to their sources. Search publication metadata and, where available, indexed document text; inspect regulation versions and observed legal status; retrieve supported pages and follow the original source links. Preserve document identity, version, page and source evidence when citing results. Coverage varies by document and publication version. Missing matches, unavailable pages and unconfirmed legal status are reported rather than inferred. The connector is read-only and requires the configured Regline account connection. Use the original official publication to verify any consequential interpretation; this research tool does not provide legal advice.",
+        "longDescription": "Regline helps automotive engineers, regulatory researchers and compliance teams find automotive regulatory publications and trace requirements back to their sources. Search publication metadata and, where available, indexed document text; inspect regulation versions and observed legal status; retrieve supported pages and follow the original source links. Preserve document identity, version, page and source evidence when citing results. Coverage varies by document and publication version. Missing matches, unavailable pages and unconfirmed legal status are reported rather than inferred. The connector is read-only and requires the configured Regline account connection. Use the original official publication to verify any consequential interpretation; this research tool does not provide legal advice.",
         "developerName": "Regline",
         "category": "Productivity",
         "capabilities": [

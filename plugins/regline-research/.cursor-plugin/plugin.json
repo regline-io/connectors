@@ -1,7 +1,7 @@
 {
   "name": "regline-research",
   "version": "0.1.2",
-  "description": "Research automotive regulatory documents with source links, version history and page-level provenance.",
+  "description": "Regline: Research automotive regulatory documents with source links, version history and page-level provenance.",
   "author": {
     "name": "Regline"
   },

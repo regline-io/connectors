@@ -7,7 +7,7 @@
     {
       "name": "regline-research",
       "source": "plugins/regline-research",
-      "description": "Research automotive regulations with recorded source provenance and explicit version and legal-status uncertainty."
+      "description": "Regline: Research automotive regulations with recorded source provenance and explicit version and legal-status uncertainty."
     }
   ]
 }
