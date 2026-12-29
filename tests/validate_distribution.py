@@ -53,6 +53,16 @@ class DistributionTests(unittest.TestCase):
             },
         })
 
+    def test_grok_build_template_requires_own_public_client(self):
+        entry = load(ROOT / "release-templates/grok-build.mcp.json.template")["mcpServers"]["regline"]
+        self.assertEqual(entry, {
+            "url": "REQUIRES_VERIFIED_PUBLIC_MCP_ENDPOINT",
+            "auth": {
+                "CLIENT_ID": "REQUIRES_REVIEWED_GROK_BUILD_WEB_CLIENT_ID",
+                "scopes": ["corpus:read"],
+            },
+        })
+
     def test_inactive_mcp_templates(self):
         templates = sorted((ROOT / "release-templates").glob("*.template"))
         self.assertEqual(len(templates), 3)
@@ -60,7 +70,10 @@ class DistributionTests(unittest.TestCase):
             entry = load(path)["mcpServers"]["regline"]
             self.assertEqual(entry["url"], "REQUIRES_VERIFIED_PUBLIC_MCP_ENDPOINT")
             # No static credentials, headers, local executable, or runtime config.
-            self.assertLessEqual(set(entry), {"url", "type", "extensions"})
+            allowed = {"url", "type", "extensions"}
+            if path.name == "grok-build.mcp.json.template":
+                allowed.add("auth")  # Exact inert values separately checked above.
+            self.assertLessEqual(set(entry), allowed)
         for path in ("mcp.json", ".mcp.json", "hooks", "scripts"):
             self.assertFalse((PLUGIN / path).exists())
 

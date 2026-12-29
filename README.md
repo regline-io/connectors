@@ -69,6 +69,46 @@ actual gates pass.
 
 [openai-submission]: https://developers.openai.com/plugins/deploy/submission
 
+## Hosted custom-connector readiness
+
+Use separate, reviewed public-client registrations for each hosted surface.
+The intended OAuth profile requires authorization code + S256 PKCE,
+`corpus:read`, and the exact protected MCP resource on authorization and
+token requests (including refresh). The token endpoint uses public-client
+authentication `none`; do not provide a client secret or fixed bearer.
+These are integration prerequisites, not a claim of a live endpoint.
+
+| Surface | Candidate path after endpoint qualification | Exact callback evidence |
+| --- | --- | --- |
+| Claude web custom connector | Choose your own OAuth client and enter the reviewed client ID only. | [Claude custom connector guide][claude-custom] specifies `https://claude.ai/api/mcp/auth_callback`. |
+| ChatGPT / Codex hosted connection | Use the registered client mode in the inactive OpenAI template. | Copy the exact portal callback. [OpenAI authentication][openai-auth] describes a stable HTTPS callback when issuer-identification requirements are met; otherwise use the specific callback shown in the portal. |
+| Grok Build web / hosted Agents | Static public OAuth client with the separate inert Grok Build template. | [Grok Build MCP guide][grok-mcp] specifies `https://www.cursor.com/agents/mcp/oauth/callback` for these surfaces. |
+
+The Claude Code marketplace skill remains valid independently of its
+URL-only inactive MCP example. That example does not establish Claude Code
+authentication compatibility. A CLI or desktop host that requires an HTTP
+loopback callback is outside the current exact HTTPS registration profile
+(including the Grok Build desktop callback documented as
+`http://localhost:8787/callback`). Do not reuse the web registration for
+that host or broaden the redirect policy. Consumer Grok directory support
+and Grok API remote tools are distinct from Grok Build; the latter's
+configuration is not evidence of consumer-directory compatibility.
+
+Before connecting a real account, verify the public HTTPS endpoint and
+protected-resource metadata with an exact matching authorization-server
+issuer, PKCE S256, exact resource/scope, authorization success and denial
+including the issuer response parameter where advertised, token exchange and
+fresh access expiry, serialized refresh with replacement token persistence,
+reconnect and revocation. A rejected or unsupported host must remain
+unconnected rather than fall back to anonymous access. Each actual target
+surface needs its own evidence, including refresh behavior and which callback
+was actually used. No directory submission is implied by custom connection
+qualification.
+
+[claude-custom]: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
+[openai-auth]: https://developers.openai.com/plugins/build/auth
+[grok-mcp]: https://docs.grok.com/build/agents-window/mcp
+
 ## Before release
 
 Verify exact live endpoint/transport and supported tools, legal and support

@@ -1,7 +1,11 @@
 {
   "mcpServers": {
     "regline": {
-      "url": "REQUIRES_VERIFIED_PUBLIC_MCP_ENDPOINT"
+      "url": "REQUIRES_VERIFIED_PUBLIC_MCP_ENDPOINT",
+      "auth": {
+        "CLIENT_ID": "REQUIRES_REVIEWED_GROK_BUILD_WEB_CLIENT_ID",
+        "scopes": ["corpus:read"]
+      }
     }
   }
 }
