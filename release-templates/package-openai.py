@@ -24,6 +24,7 @@ openai = manifest["extensions"]["com.openai"]
 manifest["version"] = "0.1.4"
 manifest["author"] = {"name": "SABLERS", "url": "https://regline.io/"}
 openai["interface"].update(
+    category="Education & Research",
     developerName="SABLERS",
     websiteURL="https://regline.io/",
     supportURL=args.support_url,
@@ -44,7 +45,10 @@ openai["interface"].update(
 cases = json.loads((TEMPLATES / "openai-test-cases.json").read_text(encoding="utf-8"))
 openai["review"] = {"test_cases": cases}
 openai["publication"] = {
-    "release_notes": "Updates the support link and tests that a local file move triggers no Regline calls."
+    "release_notes": (
+        "Moves the listing to Education & Research, updates the support link, and tests "
+        "that a local file move triggers no Regline calls."
+    )
 }
 
 mcp = json.loads((TEMPLATES / "openai.mcp.json.template").read_text(encoding="utf-8"))
