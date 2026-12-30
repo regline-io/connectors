@@ -12,7 +12,7 @@ TEMPLATES = ROOT / "release-templates"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
 parser.add_argument("--client-id", required=True, help="Public Regline OAuth client ID")
-parser.add_argument("--support-url", default="https://regline.io/privacy/",
+parser.add_argument("--support-url", default="https://regline.io/support/",
                     choices=["https://regline.io/privacy/", "https://regline.io/support/"])
 args = parser.parse_args()
 if not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", args.client_id):
@@ -21,7 +21,7 @@ if not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", args.client_id):
 source = ROOT / "plugins" / "regline-research"
 manifest = json.loads((source / "plugin.json").read_text(encoding="utf-8"))
 openai = manifest["extensions"]["com.openai"]
-manifest["version"] = "0.1.3"
+manifest["version"] = "0.1.4"
 manifest["author"] = {"name": "SABLERS", "url": "https://regline.io/"}
 openai["interface"].update(
     developerName="SABLERS",
@@ -44,7 +44,7 @@ openai["interface"].update(
 cases = json.loads((TEMPLATES / "openai-test-cases.json").read_text(encoding="utf-8"))
 openai["review"] = {"test_cases": cases}
 openai["publication"] = {
-    "release_notes": "Adds five positive and three negative review cases to the Regline directory package."
+    "release_notes": "Updates the support link and tests that a local file move triggers no Regline calls."
 }
 
 mcp = json.loads((TEMPLATES / "openai.mcp.json.template").read_text(encoding="utf-8"))

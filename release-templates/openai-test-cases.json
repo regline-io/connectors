@@ -43,9 +43,9 @@
       "expected_behavior": "Make no Regline tool call. Explain that the private report requires access to the company drive or ask the user to provide it. Do not substitute a public regulation or invent a signer."
     },
     {
-      "description": "Unsupported write to the Regline web account",
-      "prompt": "Add UN Regulation No. 155 to my Regline account favorites. I already know which regulation it is, so just save it.",
-      "expected_behavior": "Make no Regline tool call. Explain that the connector cannot change favorites and direct the user to the Regline web reader. Do not claim a write succeeded."
+      "description": "Move an already downloaded regulation PDF on the local computer",
+      "prompt": "Move the regulation PDF I already downloaded into the Audit evidence folder on my computer. Only move the local file.",
+      "expected_behavior": "Make no Regline tool call. Use local file tools only if available and authorized. If the file or folder is unclear, ask for its location. If local file tools are unavailable, explain how to move the file manually."
     }
   ]
 }
