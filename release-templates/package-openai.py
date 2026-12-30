@@ -7,6 +7,7 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+TEMPLATES = ROOT / "release-templates"
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
@@ -20,6 +21,7 @@ if not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", args.client_id):
 source = ROOT / "plugins" / "regline-research"
 manifest = json.loads((source / "plugin.json").read_text(encoding="utf-8"))
 openai = manifest["extensions"]["com.openai"]
+manifest["version"] = "0.1.3"
 manifest["author"] = {"name": "SABLERS", "url": "https://regline.io/"}
 openai["interface"].update(
     developerName="SABLERS",
@@ -39,11 +41,13 @@ openai["interface"].update(
         "Show the source and recorded entry-into-force date for UN R155 Amendment 1.",
     ],
 )
+cases = json.loads((TEMPLATES / "openai-test-cases.json").read_text(encoding="utf-8"))
+openai["review"] = {"test_cases": cases}
 openai["publication"] = {
-    "release_notes": "Initial Regline directory package with read-only automotive regulation research and source citations."
+    "release_notes": "Adds five positive and three negative review cases to the Regline directory package."
 }
 
-mcp = json.loads((ROOT / "release-templates" / "openai.mcp.json.template").read_text(encoding="utf-8"))
+mcp = json.loads((TEMPLATES / "openai.mcp.json.template").read_text(encoding="utf-8"))
 entry = mcp["mcpServers"]["regline"]
 entry["url"] = "https://mcp.regline.io/mcp"
 auth = entry["extensions"]["com.openai"]["auth"]
