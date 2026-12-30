@@ -54,6 +54,31 @@ If OpenAI or a reviewer requires visual demonstration, capture only the final
 working connector with a dedicated synthetic/sample account after qualification.
 Do not use private account information, mock screenshots or fictitious results.
 
+## OpenAI ZIP preparation
+
+Use the portable package and a separately registered OpenAI public OAuth client.
+The packager uses production discovery URLs and requires the public client ID as
+an input:
+
+```sh
+python3 -B tests/validate_distribution.py
+python3 -B release-templates/package-openai.py /path/to/regline-openai.zip --client-id REGISTERED_CLIENT_ID
+unzip -t /path/to/regline-openai.zip
+```
+
+The ZIP contains root `plugin.json`, `mcp.json`, the existing skill and icon, and
+the license. Its directory publisher metadata is SABLERS. The published
+SABLERS contact in the privacy policy is the default support URL. Use
+`--support-url https://regline.io/support/` once that URL provides a customer
+support page.
+
+For the first upload, use an OpenAI-specific registration with the exact
+callback shown in the dashboard. Use the registered public client and
+`corpus:read`. Complete domain verification and check the automated scan.
+Enter the five positive and three negative cases, accessible video link,
+and dedicated reviewer credentials in Review details once qualified.
+Keep reviewer credentials, verification values and secrets out of the ZIP.
+
 ## Release and reviewer checklist (not yet acceptance)
 
 - Confirm exact public HTTPS MCP endpoint, transport, separate registration for
