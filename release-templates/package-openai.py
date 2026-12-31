@@ -21,7 +21,7 @@ if not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", args.client_id):
 source = ROOT / "plugins" / "regline-research"
 manifest = json.loads((source / "plugin.json").read_text(encoding="utf-8"))
 openai = manifest["extensions"]["com.openai"]
-manifest["version"] = "0.1.7"
+manifest["version"] = "0.1.8"
 manifest["author"] = {"name": "Sable Bandits", "url": "https://regline.io/"}
 openai["interface"].update(
     category="Education & Research",
@@ -46,8 +46,8 @@ cases = json.loads((TEMPLATES / "openai-test-cases.json").read_text(encoding="ut
 openai["review"] = {"test_cases": cases}
 openai["publication"] = {
     "release_notes": (
-        "Moves the listing to Education & Research, updates the support link, sends the "
-        "Regline resource during sign-in, and cites direct reader links."
+        "First release. Search automotive regulatory publications, look up versions and "
+        "recorded dates, and read source pages with links to the original."
     )
 }
 
@@ -58,7 +58,7 @@ auth = entry["extensions"]["com.openai"]["auth"]
 auth.update(
     authorizationUrl="https://api.regline.io/oauth/authorize",
     tokenUrl="https://api.regline.io/oauth/token",
-    # Regline rejects authorization and token requests without this exact value.
+    # ChatGPT may omit this value. Regline refuses any other resource.
     resource="https://mcp.regline.io/mcp",
     baseScopes=["corpus:read"],
 )
