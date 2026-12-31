@@ -67,8 +67,8 @@ unzip -t /path/to/regline-openai.zip
 ```
 
 The ZIP contains root `plugin.json`, `mcp.json`, the existing skill and icon, and
-the license. Its directory publisher metadata is SABLERS. The published
-SABLERS contact in the privacy policy is the default support URL. Use
+the license. Its directory publisher metadata is Sable Bandits. The published
+Sable Bandits contact in the privacy policy is the default support URL. Use
 `--support-url https://regline.io/support/` once that URL provides a customer
 support page.
 
