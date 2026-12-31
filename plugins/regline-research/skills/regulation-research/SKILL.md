@@ -44,8 +44,9 @@ UN GTRs and EU material. Do not imply other domains have been indexed.
 
 ## Cite the evidence
 
-- Cite a corpus hit using its exact returned `readerRoute` at
-  `https://app.regline.io/` (a fragment beginning with `#`), retaining all
+- Cite a corpus hit using its exact returned `readerUrl`. If it is absent, use
+  the returned `readerRoute` (a fragment beginning with `#`) at
+  `https://app.regline.io/`. Retain all
   document, version, page, snapshot and source/text integrity parameters.
   Never guess a route or rewrite its identifiers. Include the source symbol,
   version and physical page when provided. Distinguish a document hit from a
