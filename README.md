@@ -76,18 +76,20 @@ actual gates pass.
 Build the OpenAI directory ZIP from the repository root with the reviewed public client ID:
 
 ```sh
-python3 -B release-templates/package-openai.py /path/to/regline-openai-0.1.7.zip \
+python3 -B release-templates/package-openai.py /path/to/regline-openai-0.1.8.zip \
   --client-id '<registered-public-client-id>'
 ```
 
 The packager defaults to `https://regline.io/support/`. Before uploading
-0.1.7, publish the web support page and verify that URL serves it.
+0.1.8, publish the web support page and verify that URL serves it.
 
 The packager writes the OpenAI directory version and embeds
 `release-templates/openai-test-cases.json` at
 `extensions.com.openai.review.test_cases` in the generated root `plugin.json`.
 Run the five positive cases and check that the three negative prompts trigger
-zero Regline tool calls. Update the directory version in the packager when
+zero Regline tool calls. OpenAI's review form shows `description` but not
+`prompt`, so each `description` repeats its prompt (200 characters at most).
+Update the directory version in the packager when
 re-uploading changed review metadata. Enter reviewer access in the portal's
 private Review details form.
 
