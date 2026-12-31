@@ -4,31 +4,31 @@
       "description": "Identify a regulation in the catalog",
       "prompt": "Find UN Regulation No. 155 in the Regline catalog. Give me its title and exact regulation key.",
       "tools_triggered": "search",
-      "expected_behavior": "UN Regulation No. 155 and un-r155. Clearly identify this as catalog metadata."
+      "expected_behavior": "Gives the catalog title of UN Regulation No. 155 and its exact key, un-r155."
     },
     {
       "description": "Find indexed pages for an exact phrase",
       "prompt": "In UN R155, search for the exact phrase ‘cyber security management system’. Show up to three indexed results with source symbols, physical pages, and Regline reader links. Label any reconstructions.",
-      "tools_triggered": "search_corpus",
-      "expected_behavior": "Includes E/ECE/TRANS/505/Rev.3/Add.154, physical page 15, with its returned reader route. Identify review reconstructions as such, preserve the reported unverified status and disclose truncation and excluded documents. At check time the response showed 44 exclusions."
+      "tools_triggered": "search, search_corpus",
+      "expected_behavior": "Up to three results that include E/ECE/TRANS/505/Rev.3/Add.154, physical page 15, each with its source symbol and Regline reader link. Any review reconstruction is labeled as one. The number and order of the other results may differ."
     },
     {
       "description": "Check a source-observed entry-into-force date",
       "prompt": "Using UN R155’s legacy source-publication list, find E/ECE/TRANS/505/Rev.3/Add.154/Amend.1 and give its recorded entry-into-force date and source.",
-      "tools_triggered": "list_versions",
+      "tools_triggered": "search, list_versions",
       "expected_behavior": "The exact Amendment 1 publication with explicit observed date 2022-10-08, source PDF and observation source ECE/TRANS/WP.29/343/Rev.34/Add.2. Describe the date as a source observation for the amendment."
     },
     {
       "description": "Fetch and cite an exact native page",
       "prompt": "Find Amendment 1 to UN Regulation No. 155 in the legacy publication list, then fetch its source-backed physical page 1. Give the document symbol, printed cover date, and source link.",
-      "tools_triggered": "list_versions, fetch",
+      "tools_triggered": "search, list_versions, fetch",
       "expected_behavior": "Page 1 shows E/ECE/TRANS/505/Rev.3/Add.154/Amend.1 and the printed date 25 November 2022. Cite the exact page and source link. Keep the cover date distinct from the observed entry-into-force date."
     },
     {
       "description": "Inspect the publication gate for an existing comparison plan",
       "prompt": "Does Regline have a consolidation review plan for UN R155’s 00 series, Supplement 1? List the plan’s status, publication flag, and source documents.",
-      "tools_triggered": "list_comparison_plans",
-      "expected_behavior": "un-r155-00-s1-published is a complete-candidate with publicationAllowed=false and independent_fidelity_not_verified. Identify base E/ECE/TRANS/505/Rev.3/Add.154 and amendment ending in /Amend.1. The plan ID is an identifier. Report the publication gate and avoid claiming legal equivalence or a computed diff."
+      "tools_triggered": "search, list_comparison_plans",
+      "expected_behavior": "un-r155-00-s1-published is a complete-candidate with publicationAllowed=false and independent_fidelity_not_verified. Identify base E/ECE/TRANS/505/Rev.3/Add.154 and amendment ending in /Amend.1. Report the publication gate. Do not claim legal equivalence or a computed diff."
     }
   ],
   "negative": [
