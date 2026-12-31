@@ -21,7 +21,7 @@ if not re.fullmatch(r"[a-zA-Z0-9._-]{1,128}", args.client_id):
 source = ROOT / "plugins" / "regline-research"
 manifest = json.loads((source / "plugin.json").read_text(encoding="utf-8"))
 openai = manifest["extensions"]["com.openai"]
-manifest["version"] = "0.1.6"
+manifest["version"] = "0.1.7"
 manifest["author"] = {"name": "Sable Bandits", "url": "https://regline.io/"}
 openai["interface"].update(
     category="Education & Research",
