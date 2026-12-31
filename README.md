@@ -76,12 +76,12 @@ actual gates pass.
 Build the OpenAI directory ZIP from the repository root with the reviewed public client ID:
 
 ```sh
-python3 -B release-templates/package-openai.py /path/to/regline-openai-0.1.4.zip \
+python3 -B release-templates/package-openai.py /path/to/regline-openai-0.1.5.zip \
   --client-id '<registered-public-client-id>'
 ```
 
 The packager defaults to `https://regline.io/support/`. Before uploading
-0.1.4, publish the web support page and verify that URL serves it.
+0.1.5, publish the web support page and verify that URL serves it.
 
 The packager writes the OpenAI directory version and embeds
 `release-templates/openai-test-cases.json` at
